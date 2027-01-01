@@ -1213,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (el) el.innerHTML = `<div style="padding:32px;text-align:center">
       <p style="color:#ff5a5a;font-size:1rem;margin-bottom:16px">שגיאה בטעינת הדף: ${err.message}</p>
       <button onclick="sessionStorage.clear();location.href='index.html'"
-              style="padding:10px 20px;background:#4f7cff;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem">
+              style="padding:10px 20px;background:var(--accent-fill);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem">
         חזור לכניסה
       </button></div>`;
   }
@@ -2252,7 +2252,7 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
                     border:1px solid ${isMe ? 'var(--accent)' : 'var(--border)'}"
              role="listitem" tabindex="0" aria-label="${esc(label)}">
           <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
-                      background:linear-gradient(135deg,#f97316,#fb923c);
+                      background:linear-gradient(135deg,#b4480a,#9a3d08);
                       display:flex;align-items:center;justify-content:center;
                       font-weight:800;font-size:0.78rem;color:#fff" aria-hidden="true">
             ${esc(s.name.trim().split(' ').map(w=>w[0]).slice(0,2).join(''))}

@@ -163,7 +163,9 @@ html { scroll-padding: 72px 0 calc(var(--nav-h, 0px) + 16px); }
 #bikesBody td button { min-width: 44px; min-height: 44px; }
 .search-wrap .input { padding-right: 36px; padding-left: 14px; }
 fieldset, .modal { min-width: 0; }
-#examReminderRows > * { flex-wrap: wrap; }
+#examReminderRows > *, #adminEmailRows > *, .rc-actions { flex-wrap: wrap; }
+.rc-actions { flex-shrink: 1 !important; min-width: 44px; }
+#adminEmailRows > * > * { max-width: 100%; overflow-wrap: anywhere; }
 .modal-header { gap: 12px; }
 .modal-close { flex-shrink: 0; }
 

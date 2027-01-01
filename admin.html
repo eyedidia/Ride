@@ -1461,11 +1461,11 @@ tbody td {
             <label for="examSearch" class="sr-only">חיפוש לפי שם</label>
             <input type="search" id="examSearch" class="input" placeholder="חיפוש לפי שם..."
                    aria-label="חיפוש רוכב לפי שם"
-                   style="flex:1;min-width:160px"
+                   style="flex:1 1 160px;min-width:0"
                    oninput="filterExams()">
             <label for="examStatusFilter" class="sr-only">סינון לפי סטטוס</label>
             <select id="examStatusFilter" class="select" aria-label="סינון לפי סטטוס בדיקה"
-                    style="min-width:160px" onchange="filterExams()">
+                    style="flex:1 1 160px;min-width:0" onchange="filterExams()">
               <option value="">כל הסטטוסים</option>
               <option value="ok">תקין ✅</option>
               <option value="expired">פג תוקף ❌</option>
@@ -1525,8 +1525,8 @@ tbody td {
               <!-- נבנה דינמית -->
             </div>
 
-            <div style="display:flex;gap:8px;align-items:flex-end">
-              <div style="flex:1">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
+              <div style="flex:1 1 12rem;min-width:0">
                 <label for="newAdminEmail" class="sr-only">הוסף כתובת מייל חדשה</label>
                 <input type="email" id="newAdminEmail" class="input"
                        placeholder="email@example.com"
@@ -4290,7 +4290,7 @@ function _buildEmailRow(container, email, label, isAuto) {
     : '';
   row.innerHTML = `
     ${badge}${nameSpan}
-    <span style="flex:1;font-size:0.85rem;padding:6px 10px;background:var(--surface2);
+    <span style="flex:1 1 12rem;min-width:0;font-size:0.85rem;padding:6px 10px;background:var(--surface2);
                  border-radius:6px;border:1px solid var(--border);word-break:break-all">${esc(email)}</span>
     <button class="btn btn-sm" style="background:rgba(255,90,90,0.15);color:var(--red);border:none;flex-shrink:0"
             aria-label="הסר כתובת ${esc(email)}"
