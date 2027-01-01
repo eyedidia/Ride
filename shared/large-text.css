@@ -1,0 +1,202 @@
+/* ═══════════════════════════════════════════════════════════════
+   large-text.css — פריסה שלא נשברת בגופן מוגדל (עד 200%)
+   נטען אחרי ה-<style> של כל דף, ולכן גובר עליו בסדר ההופעה.
+
+   חלק 1 — כללים קבועים: גובה ורוחב גדלים עם הטקסט, ושורות נשברות.
+   חלק 2 — html[data-text="large"]: מופעל ע"י large-text.js כשנכנס
+           מעט טקסט לרוחב המסך, מכל סיבה (גופן מערכת, זום, מסך צר).
+
+   כללי אצבע לקוד חדש:
+   • לא width/height קבועים ב-px על אלמנט עם טקסט. רק min-width/min-height.
+   • לא white-space:nowrap על כפתור או כותרת.
+   • כל שורת flex עם כפתורים מקבלת flex-wrap:wrap.
+   • לא להגדיר font-size על html — זה מבטל את העדפת המשתמש.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── 1. כללים קבועים ───────────────────── */
+body { overflow-wrap: break-word; }
+
+.btn, .btn-sm, .btn-login, .btn-save, .btn-admin, .btn-logout,
+.flt-reset, .date-group-btn, .nav-item, .tab-btn {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.3;
+}
+.btn { justify-content: center; text-align: center; }
+
+/* כפתורי אייקון: הגודל הקבוע הופך למינימום, ולפחות 44px למגע */
+.avatar, .back-btn, .call-btn, .pager-btn,
+.icon-btn, .modal-close, .menu-toggle {
+  width: auto;
+  height: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  line-height: 1.2;
+}
+.btn, .btn-sm, .input, .select, .input-inline { min-height: 44px; }
+
+.app-header, .event-footer, .contact-card,
+.partner-row, .bike-row, .pager, .row-actions, .modal-footer,
+.date-group-btn { flex-wrap: wrap; }
+
+.header-user > div, .contact-info, .event-top > div, .header-title { min-width: 0; }
+.header-user { flex: 1 1 8rem; }
+.contact-phone { max-width: 100%; }
+
+/* פריט flex מתכווץ רק אם מותר לו להיות צר מהתוכן שלו */
+.nav-btn { min-width: 0; line-height: 1.25; }
+.nav-btn > span { max-width: 100%; }
+
+/* השוליים התחתונים לפי גובה הסרגל בפועל (--nav-h נמדד ב-large-text.js) */
+body:has(> .bottom-nav) { padding-bottom: calc(var(--nav-h, 80px) + 16px); }
+body:has(> .bottom-nav) .toast-area { bottom: calc(var(--nav-h, 64px) + 16px); }
+.bottom-nav { padding: 0 0 env(safe-area-inset-bottom, 0px); }
+
+/* שם רכיבה ארוך נשבר לשורות במקום להיחתך ב-"…" */
+.history-title { white-space: normal; overflow: visible; text-overflow: clip; }
+
+.toast { max-width: 100%; white-space: normal; }
+
+/* בלי זה הפוקוס נעלם מתחת לסרגלים הצפים */
+html { scroll-padding: 72px 0 calc(var(--nav-h, 0px) + 16px); }
+
+/* ─── 2. מצב טקסט גדול ──────────────────── */
+/* הניווט נשאר צמוד בזמן גלילה, אבל רק הכפתורים עצמם: טקסט לא-ניווטי
+   (שם המשתמש, כפתורי פעולה) נגלל עם הדף כדי לא לגזול שטח קריאה. */
+[data-text="large"] { scroll-padding-top: calc(var(--top-h, 72px) + 16px); }
+
+/* מסך הרוכב: השם בשורה הראשונה ונגלל; פרופיל/ניהול/יציאה נשארים */
+[data-text="large"] .app-header:has(.header-user) {
+  top: calc(-1 * var(--name-h, 0px));
+  padding: 6px;
+  gap: 8px 6px;
+  justify-content: flex-start;
+}
+[data-text="large"] .header-user + div { flex-wrap: nowrap !important; gap: 6px !important; }
+[data-text="large"] .btn-admin,
+[data-text="large"] .btn-logout { padding: 6px; }
+/* רקע אטום: טקסט שנראה מבעד לסרגל מקשה על כבדי ראייה */
+[data-text="large"] .app-header,
+[data-text="large"] .bottom-nav {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-text="large"] .header-user { display: contents; }
+[data-text="large"] .header-user > div { order: -1; flex: 0 0 100%; }
+[data-text="large"] .btn-admin [aria-hidden] { display: none; }
+/* טלפון לרוחב: אין גובה לשני סרגלים, והתחתון עדיף */
+[data-text="large"][data-short] .app-header:has(.header-user) { position: static; }
+
+/* סרגל תחתון נשאר במקומו המוכר: בלי אייקונים, טקסט על פני שתי שורות */
+[data-text="large"] .bottom-nav .nav-icon { display: none; }
+[data-text="large"] .nav-btn {
+  justify-content: center;
+  padding: 8px 2px;
+  letter-spacing: -0.01em;
+}
+
+/* פחות שוליים, יותר טקסט */
+[data-text="large"] .content { padding-inline: 10px; }
+[data-text="large"] .page { padding-inline: 10px; }
+[data-text="large"] .card { padding: 24px 14px; }
+[data-text="large"] .event-card,
+[data-text="large"] .history-item,
+[data-text="large"] .contact-card { padding: 14px 12px; }
+[data-text="large"] .modal-body { padding: 16px 12px; }
+
+/* כפתורי פעולה: אחד מתחת לשני, ברוחב מלא */
+[data-text="large"] .event-footer,
+[data-text="large"] .modal-footer { flex-direction: column; align-items: stretch; }
+[data-text="large"] .event-footer .btn,
+[data-text="large"] .modal-footer .btn { width: 100%; }
+
+/* טור אחד במקום שניים */
+[data-text="large"] .form-row,
+[data-text="large"] .locked-grid,
+[data-text="large"] .stats-grid,
+[data-text="large"] .stats-mini-grid { grid-template-columns: minmax(0, 1fr); }
+[data-text="large"] .locked-item { border-left: none; border-bottom: 1px solid var(--border); }
+[data-text="large"] .locked-item:last-child { border-bottom: none; }
+
+[data-text="large"] .event-top,
+[data-text="large"] .history-item,
+[data-text="large"] .contact-card {
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-text="large"] .event-status { align-items: flex-start !important; }
+[data-text="large"] .badge-reg { white-space: normal; }
+[data-text="large"] .meta-chip { border-radius: 12px; }
+[data-text="large"] .history-date-block {
+  display: flex; align-items: baseline; gap: 8px; align-self: flex-start;
+}
+[data-text="large"] .contact-phone { flex-wrap: wrap; justify-content: space-between; }
+
+[data-text="large"] .filter-row { flex-direction: column; }
+[data-text="large"] .flt-select,
+[data-text="large"] .flt-input,
+[data-text="large"] .flt-reset { width: 100%; min-width: 0; flex: none; }
+
+/* האייקון שבתוך השדה היה עולה על הטקסט המוקלד */
+[data-text="large"] .input-icon,
+[data-text="large"] .search-icon { display: none; }
+[data-text="large"] .input { padding-inline: 12px; min-width: 0; }
+[data-text="large"] .select { max-width: 100%; min-width: 0; }
+
+[data-text="large"] .logo-icon,
+[data-text="large"] .big-avatar,
+[data-text="large"] .person-avatar { width: auto; height: auto; min-width: 2.2em; min-height: 2.2em; }
+[data-text="large"] .person-avatar { display: none !important; }
+[data-text="large"] .chip,
+[data-text="large"] .status,
+[data-text="large"] .role-tag { max-width: 100%; white-space: normal; border-radius: 10px; }
+
+/* ─── 3. ממשק ניהול ─────────────────────── */
+/* בטלפון צר הריווח היה בצד הלא נכון, וכפתור התפריט הסתיר את הכותרת */
+@media (max-width: 360px) { .topbar { padding-right: 64px; padding-left: 6px; } }
+.main { min-width: 0; }
+/* בלי relative, טקסט .sr-only (absolute) בתוך טבלה נגללת מרחיב את הדף כולו */
+.table-wrap { position: relative; }
+#bikesBody td button { min-width: 44px; min-height: 44px; }
+.search-wrap .input { padding-right: 36px; padding-left: 14px; }
+fieldset, .modal { min-width: 0; }
+#examReminderRows > *, #adminEmailRows > *, .rc-actions { flex-wrap: wrap; }
+.rc-actions { flex-shrink: 1 !important; min-width: 44px; }
+#adminEmailRows > * > * { max-width: 100%; overflow-wrap: anywhere; }
+.modal-header { gap: 12px; }
+.modal-close { flex-shrink: 0; }
+
+/* כפתור התפריט ושם המסך נשארים צמודים; "רענן" ו"הוסף רוכב" נגללים.
+   display:contents הופך את שניהם לילדים ישירים של .main, ו-clip (בניגוד
+   ל-hidden) לא יוצר אזור גלילה שמבטל את sticky. */
+[data-text="large"] .main { overflow-x: clip; }
+[data-text="large"] .topbar { display: contents; }
+[data-text="large"] .topbar > div:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  padding: 8px 76px 8px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+[data-text="large"] .page-breadcrumb { display: none; }
+[data-text="large"] .page-title { white-space: normal; overflow: visible; font-size: 1.1rem; line-height: 1.2; }
+[data-text="large"] .topbar-actions { flex-wrap: wrap; flex-shrink: 0; padding: 10px 10px 0; }
+[data-text="large"] .topbar-actions .btn { flex: 1 1 auto; }
+[data-text="large"] .menu-toggle { top: 8px; right: 10px; }
+[data-text="large"] .sidebar { width: 88%; max-width: 420px; }
+[data-text="large"] .sidebar-header { padding-top: 76px; }
+[data-text="large"] .nav-item { min-width: 0; flex-wrap: wrap; }
+[data-text="large"] .nav-icon { width: auto; }
+[data-text="large"] .tabs { flex-wrap: wrap; padding: 0 8px; overflow: visible; }
+[data-text="large"] .panel-header > *,
+[data-text="large"] .panel-header .btn { min-width: 0; max-width: 100%; }
+[data-text="large"] .modal-backdrop { padding: 0; }
+[data-text="large"] .modal { margin: 0; max-width: 100%; max-height: 100%; }
+[data-text="large"] #ridersTable tbody tr.rider-row td { flex-wrap: wrap; }

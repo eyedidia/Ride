@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
 <title>האזור האישי שלי — קבוצת אופניים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,20 +13,24 @@
   --surface:   #13172a;
   --surface2:  #1c2138;
   --border:    #252a45;
-  --accent:    #4f7cff;
+  --accent:    #8aa8ff;
   --accent2:   #7c5cff;
   --green:     #2dd4a0;
-  --red:       #ff5a5a;
+  --red:       #ff8080;
   --orange:    #ffb347;
   --text:      #e8eaf6;
-  --muted:     #6b728f;
+  --muted:     #a9b1cc;
+  /* --accent/--red לטקסט על רקע כהה; ‎*-fill לרקע שעליו טקסט לבן */
+  --accent-fill:  #3d66e6;
+  --accent2-fill: #6d4cf0;
+  --red-fill:     #c93636;
+  --field-border: #6b75a0;
   --radius:    14px;
   --radius-sm: 9px;
   --font:      'Heebo', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; }
 
 body {
   font-family: var(--font);
@@ -49,7 +54,7 @@ body::before {
   position: absolute;
   top: -100%;
   right: 0;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   padding: 12px 20px;
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
@@ -100,7 +105,7 @@ body::before {
 
 .avatar {
   width: 38px; height: 38px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  background: linear-gradient(135deg, var(--accent-fill), var(--accent2-fill));
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-weight: 800;
@@ -135,7 +140,7 @@ body::before {
 .btn-logout:hover { background: var(--surface2); color: var(--text); }
 
 .btn-admin {
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  background: linear-gradient(135deg, var(--accent-fill), var(--accent2-fill));
   border: none;
   color: #fff;
   border-radius: var(--radius-sm);
@@ -290,12 +295,13 @@ body::before {
 }
 
 .nav-btn:hover, .nav-btn.active { color: var(--accent); }
+.nav-btn.active { font-weight: 800; }
 
 .nav-btn.active::before {
   content: '';
   position: absolute;
   top: 0; right: 25%; left: 25%;
-  height: 2px;
+  height: 4px;
   background: var(--accent);
   border-radius: 0 0 2px 2px;
 }
@@ -424,7 +430,7 @@ body::before {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
 }
 .btn-primary:hover { background: #3a67f0; transform: translateY(-1px); }
@@ -444,7 +450,10 @@ body::before {
 .btn-cancel:hover { background: rgba(255,90,90,0.1); }
 
 .btn:disabled {
-  opacity: 0.5;
+  /* לא opacity: גם "דרושה בדיקה ארגומטרית" הוא מידע שצריך לקרוא */
+  background: var(--surface2);
+  color: var(--muted);
+  border: 1px dashed var(--field-border);
   cursor: not-allowed;
   transform: none !important;
 }
@@ -556,7 +565,7 @@ body::before {
 .input {
   width: 100%;
   background: var(--surface);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--field-border);
   border-radius: var(--radius-sm);
   color: var(--text);
   font-family: var(--font);
@@ -676,6 +685,7 @@ body::before {
   to   { transform: translateY(0);    opacity: 1; }
 }
 
+.stats-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
 /* ─── STATS MINI CARDS ──────────────────── */
 .stat-mini {
   background: var(--surface);
@@ -718,7 +728,7 @@ body::before {
 .history-filters { margin-bottom:14px; display:flex; flex-direction:column; gap:8px; }
 .filter-row { display:flex; gap:8px; flex-wrap:wrap; }
 .flt-select, .flt-input {
-  background:var(--surface); border:1.5px solid var(--border);
+  background:var(--surface); border:1.5px solid var(--field-border);
   border-radius:var(--radius-sm); color:var(--text);
   font-family:var(--font); font-size:0.82rem;
   padding:8px 10px; min-height:44px; flex:1; min-width:120px;
@@ -756,6 +766,10 @@ body::before {
   .event-meta { gap: 14px; }
 }
 </style>
+<link rel="stylesheet" href="shared/large-text.css">
+<link rel="stylesheet" href="shared/display-settings.css">
+<script src="shared/display-settings.js"></script>
+<script src="shared/large-text.js" defer></script>
 </head>
 <body>
 
@@ -782,7 +796,7 @@ body::before {
       <div class="header-role" id="headerRole" aria-label="תפקיד"></div>
     </div>
   </div>
-  <div style="display:flex;gap:8px;align-items:center">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <button class="btn-admin"
             id="btnAdmin"
             onclick="window.location.href='admin.html'"
@@ -861,7 +875,7 @@ body::before {
          style="display:none"
          role="region"
          aria-label="סטטיסטיקות רכיבה">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+      <div class="stats-mini-grid">
         <div class="stat-mini blue" aria-label="סך הרכיבות">
           <div class="stat-mini-val" id="stat-total" aria-live="polite">—</div>
           <div class="stat-mini-lbl">רכיבות סה"כ</div>
@@ -1055,7 +1069,7 @@ body::before {
       <button id="modalCloseBtn"
               onclick="closeEventModal()"
               style="background:none;border:none;color:var(--muted);font-size:1.3rem;
-                     cursor:pointer;padding:8px;min-width:44px;min-height:44px;
+                     cursor:pointer;padding:8px;min-width:44px;min-height:44px;flex-shrink:0;
                      display:flex;align-items:center;justify-content:center;border-radius:8px"
               aria-label="סגור רשימת נרשמים">
         <span aria-hidden="true">✕</span>
@@ -1199,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (el) el.innerHTML = `<div style="padding:32px;text-align:center">
       <p style="color:#ff5a5a;font-size:1rem;margin-bottom:16px">שגיאה בטעינת הדף: ${err.message}</p>
       <button onclick="sessionStorage.clear();location.href='index.html'"
-              style="padding:10px 20px;background:#4f7cff;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem">
+              style="padding:10px 20px;background:var(--accent-fill);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem">
         חזור לכניסה
       </button></div>`;
   }
@@ -1541,7 +1555,7 @@ function renderEvents(events, counts = {}) {
           </p>
         </div>
 
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+        <div class="event-status" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
           ${isReg
             ? `<span class="badge-reg">
                  <span class="sr-only">סטטוס: </span>רשום
@@ -2094,7 +2108,7 @@ function changePage(dir) {
   const totalPages = Math.ceil(filteredHistory.length / PAGE_SIZE);
   currentPage = Math.max(1, Math.min(totalPages, currentPage + dir));
   renderHistoryPage();
-  document.getElementById('section-history').scrollIntoView({ behavior:'smooth', block:'start' });
+  document.getElementById('section-history').scrollIntoView({ block:'start' });
 }
 
 function monthName(m) {
@@ -2155,8 +2169,8 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
              aria-label="${esc(teamLabel)}">
           <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;
                       border-bottom:${partnerName ? '1px solid var(--border)' : 'none'}">
-            <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
-                        background:linear-gradient(135deg,var(--accent),var(--accent2));
+            <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
+                        background:linear-gradient(135deg, var(--accent-fill), var(--accent2-fill));
                         display:flex;align-items:center;justify-content:center;
                         font-weight:800;font-size:0.78rem;color:#fff" aria-hidden="true">
               ${esc(c.name.trim().split(' ').map(w=>w[0]).slice(0,2).join(''))}
@@ -2171,7 +2185,7 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
           </div>
           ${partnerName ? `
           <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(45,212,160,0.04)">
-            <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
+            <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
                         background:rgba(45,212,160,0.2);
                         display:flex;align-items:center;justify-content:center;
                         font-weight:800;font-size:0.78rem;color:var(--green)" aria-hidden="true">
@@ -2204,7 +2218,7 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
                     border:1px solid ${isMe ? 'var(--accent)' : 'var(--border)'}"
              role="listitem" tabindex="0"
              aria-label="סטוקר: ${esc(s.name)}${isMe ? ', זה אתה' : ''}. ממתין לשיבוץ">
-          <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
+          <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
                       background:rgba(255,179,71,0.2);
                       display:flex;align-items:center;justify-content:center;
                       font-weight:800;font-size:0.78rem;color:var(--orange)" aria-hidden="true">
@@ -2237,8 +2251,8 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
                     background:var(--surface2);border-radius:10px;margin-bottom:8px;
                     border:1px solid ${isMe ? 'var(--accent)' : 'var(--border)'}"
              role="listitem" tabindex="0" aria-label="${esc(label)}">
-          <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
-                      background:linear-gradient(135deg,#f97316,#fb923c);
+          <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
+                      background:linear-gradient(135deg,#b4480a,#9a3d08);
                       display:flex;align-items:center;justify-content:center;
                       font-weight:800;font-size:0.78rem;color:#fff" aria-hidden="true">
             ${esc(s.name.trim().split(' ').map(w=>w[0]).slice(0,2).join(''))}

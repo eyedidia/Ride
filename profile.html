@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="text-scale" content="scale">
 <title>האזור האישי שלי</title>
 <style>
 /* ─── TOKENS (same as rider.html) ───────── */
@@ -12,11 +13,16 @@
   --surface2:  #1e2330;
   --border:    #2a3045;
   --text:      #e8ecf4;
-  --muted:     #6b7a99;
-  --accent:    #4f7cff;
+  --muted:     #a9b1cc;
+  --accent:    #8aa8ff;
   --green:     #2dd4a0;
-  --red:       #ff5a5a;
+  --red:       #ff8080;
   --yellow:    #ffce54;
+  /* --accent/--red לטקסט על רקע כהה; ‎*-fill לרקע שעליו טקסט לבן */
+  --accent-fill:  #3d66e6;
+  --accent2-fill: #6d4cf0;
+  --red-fill:     #c93636;
+  --field-border: #6b75a0;
   --radius:    16px;
   --radius-sm: 10px;
   --font:      'Segoe UI', system-ui, sans-serif;
@@ -29,7 +35,6 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-size: 16px;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
 }
@@ -105,7 +110,7 @@ html, body {
 .big-avatar {
   width: 72px; height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--green));
+  background: linear-gradient(135deg, var(--accent-fill), var(--accent2-fill));
   display: flex; align-items: center; justify-content: center;
   font-size: 2rem;
   font-weight: 800;
@@ -244,7 +249,7 @@ html, body {
 .input, .select {
   width: 100%;
   background: var(--surface2);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--field-border);
   border-radius: var(--radius-sm);
   color: var(--text);
   font-family: var(--font);
@@ -268,7 +273,7 @@ input[type="date"] { color-scheme: dark; }
 /* ─── SAVE BUTTON ────────────────────────── */
 .btn-save {
   width: 100%;
-  background: linear-gradient(135deg, var(--accent), #6b93ff);
+  background: linear-gradient(135deg, var(--accent-fill), var(--accent2-fill));
   border: none;
   border-radius: var(--radius-sm);
   color: white;
@@ -351,6 +356,10 @@ input[type="date"] { color-scheme: dark; }
   to   { opacity: 1; transform: translateY(0); }
 }
 </style>
+<link rel="stylesheet" href="shared/large-text.css">
+<link rel="stylesheet" href="shared/display-settings.css">
+<script src="shared/display-settings.js"></script>
+<script src="shared/large-text.js" defer></script>
 </head>
 <body>
 
