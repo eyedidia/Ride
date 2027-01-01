@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
 <title>לוח בקרה — מנהל מערכת</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +33,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 16px; scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--font);
@@ -966,6 +967,8 @@ tbody td {
   }
 }
 </style>
+<link rel="stylesheet" href="shared/large-text.css">
+<script src="shared/large-text.js" defer></script>
 </head>
 <body>
 
@@ -2240,10 +2243,10 @@ function renderExamsTable(riders) {
         </div>
       </div>
       <!-- עדכון תאריך -->
-      <div style="display:flex;gap:8px;align-items:center">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <label for="upd-${esc(r.tid)}" class="sr-only">תאריך בדיקה חדש ל${esc(r.name)}</label>
         <input type="date" id="upd-${esc(r.tid)}" class="input-inline"
-               style="flex:1;min-width:0"
+               style="flex:1 1 9rem;min-width:0"
                value="${esc(examVal)}"
                aria-label="תאריך בדיקה ל${esc(r.name)}">
         <button class="btn btn-primary btn-sm"
@@ -2401,7 +2404,7 @@ function renderAssignments() {
       <div style="background:var(--surface2);border:2px solid var(--green);
                   border-radius:var(--radius-sm);padding:14px;margin-bottom:12px;
                   width:100%;box-sizing:border-box;min-width:0">
-        <div style="display:flex;align-items:center;justify-content:space-between;
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
                     margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)">
           <div>
             <div style="font-weight:700;font-size:0.95rem">${esc(r.name)}</div>
@@ -2413,7 +2416,7 @@ function renderAssignments() {
         <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px">
           🚲 ${esc(r.bike)}${hasPartner ? ` &nbsp;·&nbsp; 🤝 ${esc(r.partner || r.partnerTid)}` : ''}
         </div>
-        <div style="display:flex;gap:8px;margin-top:10px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
           <button class="btn btn-ghost btn-sm" style="flex:1"
                   onclick="editAssignment('${esc(r.tid)}')">✏️ עריכה</button>
           <button class="btn btn-sm" style="flex:1;background:rgba(255,90,90,0.15);color:var(--red);border:1px solid rgba(255,90,90,0.3)"
@@ -2432,7 +2435,7 @@ function renderAssignments() {
                 width:100%;box-sizing:border-box;min-width:0">
 
       <!-- שם, תפקיד, ו-toggle solo -->
-      <div style="display:flex;align-items:center;justify-content:space-between;
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
                   margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
         <div>
           <div style="font-weight:700;font-size:0.95rem">${esc(r.name)}</div>
@@ -3035,6 +3038,7 @@ function showSection(name, clickedBtn) {
   document.getElementById('main-content').focus();
   closeSidebar();
   if (name === 'maintenance') loadMaintenance();
+  if (name === 'settings') initSettingsSection();
 }
 
 // ─── MOBILE SIDEBAR ────────────────────────────────
@@ -3453,13 +3457,6 @@ async function sendExamRemindersNow() {
     statusEl.textContent = 'שגיאה: ' + e.message;
     showToast('שגיאה בשליחת תזכורות: ' + e.message, 'error');
   }
-}
-
-// אתחול הגדרות כשנכנסים לסקשן
-const _origShowSection = showSection;
-function showSection(name, clickedBtn) {
-  _origShowSection(name, clickedBtn);
-  if (name === 'settings') initSettingsSection();
 }
 </script>
 </body>
