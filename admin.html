@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
 <title>לוח בקרה — מנהל מערכת</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +33,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 16px; scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--font);
@@ -985,6 +986,8 @@ tbody td {
   }
 }
 </style>
+<link rel="stylesheet" href="shared/large-text.css">
+<script src="shared/large-text.js" defer></script>
 </head>
 <body>
 
@@ -2545,10 +2548,10 @@ function renderExamsTable(riders) {
         </div>
       </div>
       <!-- עדכון תאריך -->
-      <div style="display:flex;gap:8px;align-items:center">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <label for="upd-${esc(r.tid)}" class="sr-only">תאריך בדיקה חדש ל${esc(r.name)}</label>
         <input type="date" id="upd-${esc(r.tid)}" class="input-inline"
-               style="flex:1;min-width:0"
+               style="flex:1 1 9rem;min-width:0"
                value="${esc(examVal)}"
                aria-label="תאריך בדיקה ל${esc(r.name)}">
         <button type="button" class="btn btn-primary btn-sm"
@@ -2807,7 +2810,7 @@ function renderAssignments() {
                   border-radius:var(--radius-sm);padding:14px;margin-bottom:12px;
                   width:100%;box-sizing:border-box;min-width:0"
            role="listitem" aria-label="${esc(ariaDesc)}">
-        <div style="display:flex;align-items:center;justify-content:space-between;
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
                     margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)"
              aria-hidden="true">
           <div>
@@ -2824,7 +2827,7 @@ function renderAssignments() {
           <span>${isSoloCard ? '🚴' : '🚲'} ${esc(bikeFull)}</span>
           ${hasPartner ? `<span> &nbsp;·&nbsp; 🤝 ${esc(partnerName)}</span>` : ''}
         </div>
-        <div style="display:flex;gap:8px;margin-top:10px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
           <button class="btn btn-ghost btn-sm" style="flex:1"
                   aria-label="ערוך שיבוץ של ${esc(r.name)}"
                   onclick="editAssignment('${esc(r.tid)}')">✏️ עריכה</button>
@@ -2844,7 +2847,7 @@ function renderAssignments() {
                 width:100%;box-sizing:border-box;min-width:0">
 
       <!-- שם, תפקיד, ו-toggle solo -->
-      <div style="display:flex;align-items:center;justify-content:space-between;
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
                   margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
         <div>
           <div style="font-weight:700;font-size:0.95rem">${esc(r.name)}</div>

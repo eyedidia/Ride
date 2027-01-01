@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
 <title>האזור האישי שלי — קבוצת אופניים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,7 +26,6 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; }
 
 body {
   font-family: var(--font);
@@ -676,6 +676,7 @@ body::before {
   to   { transform: translateY(0);    opacity: 1; }
 }
 
+.stats-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
 /* ─── STATS MINI CARDS ──────────────────── */
 .stat-mini {
   background: var(--surface);
@@ -756,6 +757,8 @@ body::before {
   .event-meta { gap: 14px; }
 }
 </style>
+<link rel="stylesheet" href="shared/large-text.css">
+<script src="shared/large-text.js" defer></script>
 </head>
 <body>
 
@@ -782,7 +785,7 @@ body::before {
       <div class="header-role" id="headerRole" aria-label="תפקיד"></div>
     </div>
   </div>
-  <div style="display:flex;gap:8px;align-items:center">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <button class="btn-admin"
             id="btnAdmin"
             onclick="window.location.href='admin.html'"
@@ -861,7 +864,7 @@ body::before {
          style="display:none"
          role="region"
          aria-label="סטטיסטיקות רכיבה">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+      <div class="stats-mini-grid">
         <div class="stat-mini blue" aria-label="סך הרכיבות">
           <div class="stat-mini-val" id="stat-total" aria-live="polite">—</div>
           <div class="stat-mini-lbl">רכיבות סה"כ</div>
@@ -1055,7 +1058,7 @@ body::before {
       <button id="modalCloseBtn"
               onclick="closeEventModal()"
               style="background:none;border:none;color:var(--muted);font-size:1.3rem;
-                     cursor:pointer;padding:8px;min-width:44px;min-height:44px;
+                     cursor:pointer;padding:8px;min-width:44px;min-height:44px;flex-shrink:0;
                      display:flex;align-items:center;justify-content:center;border-radius:8px"
               aria-label="סגור רשימת נרשמים">
         <span aria-hidden="true">✕</span>
@@ -1541,7 +1544,7 @@ function renderEvents(events, counts = {}) {
           </p>
         </div>
 
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+        <div class="event-status" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
           ${isReg
             ? `<span class="badge-reg">
                  <span class="sr-only">סטטוס: </span>רשום
@@ -2155,7 +2158,7 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
              aria-label="${esc(teamLabel)}">
           <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;
                       border-bottom:${partnerName ? '1px solid var(--border)' : 'none'}">
-            <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
+            <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
                         background:linear-gradient(135deg,var(--accent),var(--accent2));
                         display:flex;align-items:center;justify-content:center;
                         font-weight:800;font-size:0.78rem;color:#fff" aria-hidden="true">
@@ -2171,7 +2174,7 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
           </div>
           ${partnerName ? `
           <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(45,212,160,0.04)">
-            <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
+            <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
                         background:rgba(45,212,160,0.2);
                         display:flex;align-items:center;justify-content:center;
                         font-weight:800;font-size:0.78rem;color:var(--green)" aria-hidden="true">
@@ -2204,7 +2207,7 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
                     border:1px solid ${isMe ? 'var(--accent)' : 'var(--border)'}"
              role="listitem" tabindex="0"
              aria-label="סטוקר: ${esc(s.name)}${isMe ? ', זה אתה' : ''}. ממתין לשיבוץ">
-          <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
+          <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
                       background:rgba(255,179,71,0.2);
                       display:flex;align-items:center;justify-content:center;
                       font-weight:800;font-size:0.78rem;color:var(--orange)" aria-hidden="true">
@@ -2237,7 +2240,7 @@ async function showEventDetails(eventId, eventName, triggerBtn) {
                     background:var(--surface2);border-radius:10px;margin-bottom:8px;
                     border:1px solid ${isMe ? 'var(--accent)' : 'var(--border)'}"
              role="listitem" tabindex="0" aria-label="${esc(label)}">
-          <div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
+          <div class="person-avatar" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;
                       background:linear-gradient(135deg,#f97316,#fb923c);
                       display:flex;align-items:center;justify-content:center;
                       font-weight:800;font-size:0.78rem;color:#fff" aria-hidden="true">
