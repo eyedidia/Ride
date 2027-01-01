@@ -1,0 +1,147 @@
+/* ═══════════════════════════════════════════════════════════════
+   display-settings.css — ערכות הצבע, גודלי הטקסט וחלון "תצוגה".
+   נטען אחרי ה-<style> של הדף. צבע חדש בדף: להשתמש במשתנה, לא בערך קבוע,
+   אחרת הוא לא ישתנה בערכה הבהירה ובניגודיות הגבוהה.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── גודל טקסט ─── באחוזים: מוכפל בהגדרת הגופן של הטלפון, לא מבטל אותה */
+html[data-size="large"]  { font-size: 130%; }
+html[data-size="xlarge"] { font-size: 160%; }
+
+/* ─── בהיר ──────────────────────────────── */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6fb;        --surface: #ffffff;   --surface2: #e9edf6;
+  --border: #c3cadb;    --field-border: #5d6784;
+  --text: #10131f;      --muted: #454d66;     --text-muted: #454d66;
+  --accent: #2447b8;    --accent2: #5636c9;   --accent-glow: rgba(36,71,184,0.12);
+  --green: #0a5a41;     --red: #a81c1c;       --orange: #7d3f00;   --yellow: #634b00;
+  --shadow: 0 4px 24px rgba(16,19,31,0.18);
+}
+
+/* ─── ניגודיות גבוהה ────────────────────── */
+html[data-theme="contrast"] {
+  color-scheme: dark;
+  --bg: #000000;        --surface: #000000;   --surface2: #141414;
+  --border: #ffffff;    --field-border: #ffffff;
+  --text: #ffffff;      --muted: #ffffff;     --text-muted: #ffffff;
+  --accent: #ffe600;    --accent2: #ffe600;   --accent-glow: #2b2700;
+  --accent-fill: #1a3fd0; --accent2-fill: #1a3fd0; --red-fill: #a31515;
+  --green: #6dffb8;     --red: #ffb0b0;       --orange: #ffd000;   --yellow: #ffe600;
+  --shadow: none;
+}
+html[data-theme="contrast"] :is(.btn-primary, .btn-login, .btn-save, .btn-admin) { border: 2px solid #fff; }
+html[data-theme="contrast"] body::before { display: none; }
+
+/* צבעים שכתובים בדפים כערך קבוע */
+html:is([data-theme="light"], [data-theme="contrast"]) :is(.app-header, .bottom-nav) {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:is([data-theme="light"], [data-theme="contrast"]) :is(.alert-error, .reg-blocked-banner) { color: var(--red); }
+html:is([data-theme="light"], [data-theme="contrast"]) .alert-blocked { color: var(--orange); }
+html[data-theme="light"] input[type="date"] { color-scheme: light; }
+html[data-theme="light"] .card { box-shadow: 0 8px 32px rgba(16,19,31,0.15); }
+
+/* ─── הפחתת תנועה ───────────────────────── */
+html[data-calm] { scroll-behavior: auto; }
+html[data-calm] *, html[data-calm] *::before, html[data-calm] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── הכפתור ────────────────────────────── */
+.ds-bar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 16px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+main > .ds-bar { padding: 0 0 12px; }
+.main > .ds-bar { max-width: none; }
+.ds-btn {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 8px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--field-border);
+  border-radius: 10px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.ds-btn:hover { border-color: var(--accent); }
+.ds-btn-main { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+html[data-theme="contrast"] .ds-btn-main { border-color: #fff; }
+
+/* ─── החלון ─────────────────────────────── */
+.ds-dialog {
+  width: min(440px, calc(100% - 16px));
+  max-width: none;
+  max-height: calc(100% - 16px);
+  margin: auto;
+  padding: 18px 14px;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--field-border);
+  border-radius: 14px;
+  font-family: var(--font);
+}
+.ds-dialog::backdrop { background: rgba(0,0,0,0.7); }
+.ds-dialog h2 { font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
+.ds-note { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+.ds-dialog fieldset { border: 0; margin-top: 14px; min-width: 0; }
+.ds-dialog legend { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.ds-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.ds-option span { min-width: 0; }
+.ds-option:has(:checked) { border-color: var(--accent); font-weight: 700; }
+.ds-option input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--accent); }
+.ds-option:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ds-option input:focus-visible { outline: none; }
+.ds-dialog h2:focus-visible { outline: none; }
+/* "סגור" תמיד נראה, גם כשהרשימה ארוכה מהמסך */
+.ds-actions {
+  position: sticky;
+  bottom: -18px;
+  display: flex;
+  gap: 8px;
+  margin: 8px -14px 0;
+  padding: 10px 14px;
+  background: var(--surface);
+}
+.ds-actions .ds-btn { flex: 1 1 0; padding-inline: 6px; }
+.ds-dialog { scroll-padding-bottom: 90px; }

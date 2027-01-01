@@ -767,6 +767,8 @@ body::before {
 }
 </style>
 <link rel="stylesheet" href="shared/large-text.css">
+<link rel="stylesheet" href="shared/display-settings.css">
+<script src="shared/display-settings.js"></script>
 <script src="shared/large-text.js" defer></script>
 </head>
 <body>
@@ -2106,7 +2108,7 @@ function changePage(dir) {
   const totalPages = Math.ceil(filteredHistory.length / PAGE_SIZE);
   currentPage = Math.max(1, Math.min(totalPages, currentPage + dir));
   renderHistoryPage();
-  document.getElementById('section-history').scrollIntoView({ behavior:'smooth', block:'start' });
+  document.getElementById('section-history').scrollIntoView({ block:'start' });
 }
 
 function monthName(m) {
