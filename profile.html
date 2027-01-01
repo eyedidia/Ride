@@ -13,11 +13,16 @@
   --surface2:  #1e2330;
   --border:    #2a3045;
   --text:      #e8ecf4;
-  --muted:     #6b7a99;
-  --accent:    #4f7cff;
+  --muted:     #a9b1cc;
+  --accent:    #8aa8ff;
   --green:     #2dd4a0;
-  --red:       #ff5a5a;
+  --red:       #ff8080;
   --yellow:    #ffce54;
+  /* --accent/--red לטקסט על רקע כהה; ‎*-fill לרקע שעליו טקסט לבן */
+  --accent-fill:  #3d66e6;
+  --accent2-fill: #6d4cf0;
+  --red-fill:     #c93636;
+  --field-border: #6b75a0;
   --radius:    16px;
   --radius-sm: 10px;
   --font:      'Segoe UI', system-ui, sans-serif;
@@ -105,7 +110,7 @@ html, body {
 .big-avatar {
   width: 72px; height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--green));
+  background: linear-gradient(135deg, var(--accent-fill), var(--accent2-fill));
   display: flex; align-items: center; justify-content: center;
   font-size: 2rem;
   font-weight: 800;
@@ -244,7 +249,7 @@ html, body {
 .input, .select {
   width: 100%;
   background: var(--surface2);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--field-border);
   border-radius: var(--radius-sm);
   color: var(--text);
   font-family: var(--font);
@@ -268,7 +273,7 @@ input[type="date"] { color-scheme: dark; }
 /* ─── SAVE BUTTON ────────────────────────── */
 .btn-save {
   width: 100%;
-  background: linear-gradient(135deg, var(--accent), #6b93ff);
+  background: linear-gradient(135deg, var(--accent-fill), var(--accent2-fill));
   border: none;
   border-radius: var(--radius-sm);
   color: white;
